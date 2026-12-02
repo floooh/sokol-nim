@@ -115,6 +115,8 @@ type
     pixelFormatRgba32f,
     pixelFormatDepth,
     pixelFormatDepthStencil,
+    pixelFormatDepth16,
+    pixelFormatDepth32f,
     pixelFormatBc1Rgba,
     pixelFormatBc2Rgba,
     pixelFormatBc3Rgba,
