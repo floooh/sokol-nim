@@ -1654,6 +1654,8 @@ type
     logitemValidateBeginpassColorattachmentviewSizes,
     logitemValidateBeginpassColorattachmentviewSamplecount,
     logitemValidateBeginpassColorattachmentviewSamplecountsEqual,
+    logitemValidateBeginpassColorattachmentviewIntClearvalueRange,
+    logitemValidateBeginpassColorattachmentviewIntClearvalueFraction,
     logitemValidateBeginpassResolveattachmentviewNoColorattachmentview,
     logitemValidateBeginpassResolveattachmentviewAlive,
     logitemValidateBeginpassResolveattachmentviewValid,
