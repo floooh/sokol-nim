@@ -1744,7 +1744,6 @@ type
     logitemValidateAuPipelineValid,
     logitemValidateAuPipelineShaderAlive,
     logitemValidateAuPipelineShaderValid,
-    logitemValidateAuNoUniformblockAtSlot,
     logitemValidateAuSize,
     logitemValidateDrawRenderpassExpected,
     logitemValidateDrawBaseelementGeZero,
