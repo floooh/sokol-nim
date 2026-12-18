@@ -32,7 +32,9 @@ type Desc* = object
   depthFormat*:gfx.PixelFormat
   sampleCount*:int32
   iniFilename*:nil cstring
+  touchExtraPadding*:float32
   noDefaultFont*:bool
+  disableTouchExtraPadding*:bool
   disablePasteOverride*:bool
   disableSetMouseCursor*:bool
   disableWindowsResizeFromEdges*:bool
