@@ -753,6 +753,10 @@ proc c_run(desc:ptr Desc):void {.cdecl, importc:"sapp_run".}
 proc run*(desc:Desc):void =
     c_run(addr(desc))
 
+proc c_getPlatformWindow():nil pointer {.cdecl, importc:"sapp_get_platform_window".}
+proc getPlatformWindow*():nil pointer =
+    c_getPlatformWindow()
+
 proc c_eglGetDisplay():nil pointer {.cdecl, importc:"sapp_egl_get_display".}
 proc eglGetDisplay*():nil pointer =
     c_eglGetDisplay()
