@@ -506,6 +506,9 @@ type MetalDesc* = object
 type AndroidDesc* = object
   nativeEventCb*:proc(a1:nil pointer):bool {.cdecl.}
 
+type X11Desc* = object
+  nativeEventCb*:proc(a1:nil pointer):bool {.cdecl.}
+
 type Desc* = object
   initCb*:proc() {.cdecl.}
   frameCb*:proc() {.cdecl.}
@@ -542,6 +545,7 @@ type Desc* = object
   html5*:Html5Desc
   ios*:IosDesc
   android*:AndroidDesc
+  x11*:X11Desc
 
 type
   Html5FetchError* {.size:sizeof(int32).} = enum
