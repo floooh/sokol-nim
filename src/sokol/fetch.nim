@@ -15,7 +15,6 @@ type
   LogItem* {.size:sizeof(int32).} = enum
     logitemOk,
     logitemMallocFailed,
-    logitemFilePathUtf8DecodingFailed,
     logitemSendQueueFull,
     logitemRequestChannelIndexTooBig,
     logitemRequestPathIsNull,
@@ -41,10 +40,14 @@ type Allocator* = object
   freeFn*:proc(a1:nil pointer, a2:nil pointer) {.cdecl.}
   userData*:nil pointer
 
+type AndroidDesc* = object
+  assetManager*:nil pointer
+
 type Desc* = object
   maxRequests*:uint32
   numChannels*:uint32
   numLanes*:uint32
+  android*:AndroidDesc
   allocator*:Allocator
   logger*:Logger
 

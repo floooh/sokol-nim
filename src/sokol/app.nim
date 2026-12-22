@@ -340,6 +340,8 @@ type
     logitemAndroidNativeActivityCreateSuccess,
     logitemAndroidChoreographerEnabled,
     logitemAndroidChoreographerUnavailable,
+    logitemAndroidEglNoMsaaConfigs,
+    logitemAndroidEglNoConfigs,
     logitemWgpuDeviceLost,
     logitemWgpuDeviceLog,
     logitemWgpuDeviceUncapturedError,
@@ -824,6 +826,10 @@ proc androidGetNativeActivity*():nil pointer =
 proc c_androidGetNativeWindow():nil pointer {.cdecl, importc:"sapp_android_get_native_window".}
 proc androidGetNativeWindow*():nil pointer =
     c_androidGetNativeWindow()
+
+proc c_androidGetAssetManager():nil pointer {.cdecl, importc:"sapp_android_get_asset_manager".}
+proc androidGetAssetManager*():nil pointer =
+    c_androidGetAssetManager()
 
 when defined emscripten:
   {.passL:"-lGL -ldl".}
