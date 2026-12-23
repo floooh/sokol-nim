@@ -380,6 +380,8 @@ type
     logitemVulkanSwapchainBindImageMemoryFailed,
     logitemVulkanAcquireNextImageFailed,
     logitemVulkanQueuePresentFailed,
+    logitemVulkanWaitForFenceFailed,
+    logitemVulkanFrameDoneSubmitFailed,
     logitemImageDataSizeMismatch,
     logitemDroppedFilePathTooLong,
     logitemClipboardStringTooBig,
