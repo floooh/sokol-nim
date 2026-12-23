@@ -951,6 +951,8 @@ type TraceHooks* = object
   applyPipeline*:proc(a1:Pipeline, a2:nil pointer) {.cdecl.}
   applyBindings*:proc(a1:ptr Bindings, a2:nil pointer) {.cdecl.}
   applyUniforms*:proc(a1:int32, a2:ptr Range, a3:nil pointer) {.cdecl.}
+  applyStencilRef*:proc(a1:uint8, a2:nil pointer) {.cdecl.}
+  applyBlendColor*:proc(a1:Color, a2:nil pointer) {.cdecl.}
   draw*:proc(a1:int32, a2:int32, a3:int32, a4:nil pointer) {.cdecl.}
   drawEx*:proc(a1:int32, a2:int32, a3:int32, a4:int32, a5:int32, a6:nil pointer) {.cdecl.}
   drawIndirect*:proc(a1:Buffer, a2:int32, a3:nil pointer) {.cdecl.}
@@ -1199,6 +1201,8 @@ type FrameStats* = object
   numApplyViewport*:uint32
   numApplyScissorRect*:uint32
   numApplyPipeline*:uint32
+  numApplyStencilRef*:uint32
+  numApplyBlendColor*:uint32
   numApplyBindings*:uint32
   numApplyUniforms*:uint32
   numDraw*:uint32
@@ -1745,6 +1749,12 @@ type
     logitemValidateAuPipelineShaderAlive,
     logitemValidateAuPipelineShaderValid,
     logitemValidateAuSize,
+    logitemValidateAsrefRenderpassExpected,
+    logitemValidateAsrefNoPipeline,
+    logitemValidateAsrefPipelineAlive,
+    logitemValidateAbcRenderpassExpected,
+    logitemValidateAbcNoPipeline,
+    logitemValidateAbcPipelineAlive,
     logitemValidateDrawRenderpassExpected,
     logitemValidateDrawBaseelementGeZero,
     logitemValidateDrawNumelementsGeZero,
@@ -2100,6 +2110,14 @@ proc applyBindings*(bindings:Bindings):void =
 proc c_applyUniforms(ubSlot:int32, data:ptr Range):void {.cdecl, importc:"sg_apply_uniforms".}
 proc applyUniforms*(ubSlot:int32, data:Range):void =
     c_applyUniforms(ubSlot, addr(data))
+
+proc c_applyStencilRef(sref:uint8):void {.cdecl, importc:"sg_apply_stencil_ref".}
+proc applyStencilRef*(sref:uint8):void =
+    c_applyStencilRef(sref)
+
+proc c_applyBlendColor(color:Color):void {.cdecl, importc:"sg_apply_blend_color".}
+proc applyBlendColor*(color:Color):void =
+    c_applyBlendColor(color)
 
 proc c_draw(baseElement:int32, numElements:int32, numInstances:int32):void {.cdecl, importc:"sg_draw".}
 proc draw*(baseElement:int32, numElements:int32, numInstances:int32):void =

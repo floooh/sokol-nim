@@ -111,6 +111,14 @@ proc c_applyUniforms(cb:Cmdbuf, ubSlot:int32, data:ptr gfx.Range):void {.cdecl, 
 proc applyUniforms*(cb:Cmdbuf, ubSlot:int32, data:gfx.Range):void =
     c_applyUniforms(cb, ubSlot, addr(data))
 
+proc c_applyStencilRef(cb:Cmdbuf, sref:uint8):void {.cdecl, importc:"scb_apply_stencil_ref".}
+proc applyStencilRef*(cb:Cmdbuf, sref:uint8):void =
+    c_applyStencilRef(cb, sref)
+
+proc c_applyBlendColor(cb:Cmdbuf, color:gfx.Color):void {.cdecl, importc:"scb_apply_blend_color".}
+proc applyBlendColor*(cb:Cmdbuf, color:gfx.Color):void =
+    c_applyBlendColor(cb, color)
+
 proc c_draw(cb:Cmdbuf, baseElement:int32, numElements:int32, numInstances:int32):void {.cdecl, importc:"scb_draw".}
 proc draw*(cb:Cmdbuf, baseElement:int32, numElements:int32, numInstances:int32):void =
     c_draw(cb, baseElement, numElements, numInstances)
